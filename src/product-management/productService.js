@@ -24,8 +24,32 @@ function getProductById(id) {
     return products.find(product => product.id === Number(id));
 }
 
+function updateProduct(id, updatedData) {
+    const product = getProductById(id);
+
+    if (!product) {
+        throw new Error("Product not found");
+    }
+
+    if (updatedData.name) {
+        product.name = updatedData.name;
+    }
+
+    if (updatedData.price !== undefined) {
+        if (typeof updatedData.price !== "number" ||
+            updatedData.price <= 0) {
+            throw new Error("Invalid product price");
+        }
+
+        product.price = updatedData.price;
+    }
+
+    return product;
+}
+
 module.exports = {
     createProduct,
     getProducts,
-    getProductById
+    getProductById,
+    updateProduct
 };
