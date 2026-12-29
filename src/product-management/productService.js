@@ -9,6 +9,10 @@ function createProduct(name, price) {
         throw new Error("Valid product price is required");
     }
 
+    if (typeof price !== "number" || !Number.isFinite(price) || price <= 0) {
+    throw new Error("Price must be a valid positive number");
+}
+
     const product = {
         id: products.length + 1,
         name: name.trim(),
