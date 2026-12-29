@@ -1,12 +1,16 @@
 const users = [];
 
 function createUser(name, email) {
-    if (!name || !email) {
-        throw new Error("Name and email are required");
+    if (!name || typeof name !== "string" || !name.trim()) {
+        throw new Error("Valid user name is required");
+    }
+
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        throw new Error("Valid email address is required");
     }
 
     const existingUser = users.find(
-        user => user.email === email
+        user => user.email.toLowerCase() === email.toLowerCase()
     );
 
     if (existingUser) {
@@ -15,8 +19,8 @@ function createUser(name, email) {
 
     const user = {
         id: users.length + 1,
-        name,
-        email,
+        name: name.trim(),
+        email: email.toLowerCase(),
         createdAt: new Date()
     };
 
