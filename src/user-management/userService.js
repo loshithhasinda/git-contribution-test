@@ -32,8 +32,22 @@ function getUserById(id) {
     return users.find(user => user.id === Number(id));
 }
 
+function updateUser(id, updatedData) {
+    const user = getUserById(id);
+
+    if (!user) {
+        throw new Error("User not found");
+    }
+
+    user.name = updatedData.name || user.name;
+    user.email = updatedData.email || user.email;
+
+    return user;
+}
+
 module.exports = {
     createUser,
     getUsers,
-    getUserById
+    getUserById,
+    updateUser
 };
