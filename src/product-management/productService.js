@@ -1,13 +1,17 @@
 const products = [];
 
 function createProduct(name, price) {
-    if (!name || typeof price !== "number" || price <= 0) {
-        throw new Error("Valid product name and price are required");
+    if (!name || typeof name !== "string" || !name.trim()) {
+        throw new Error("Valid product name is required");
+    }
+
+    if (typeof price !== "number" || !Number.isFinite(price) || price <= 0) {
+        throw new Error("Valid product price is required");
     }
 
     const product = {
         id: products.length + 1,
-        name,
+        name: name.trim(),
         price,
         createdAt: new Date()
     };
