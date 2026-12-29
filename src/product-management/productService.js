@@ -47,9 +47,22 @@ function updateProduct(id, updatedData) {
     return product;
 }
 
+function deleteProduct(id) {
+    const index = products.findIndex(
+        product => product.id === Number(id)
+    );
+
+    if (index === -1) {
+        throw new Error("Product not found");
+    }
+
+    return products.splice(index, 1)[0];
+}
+
 module.exports = {
     createProduct,
     getProducts,
     getProductById,
-    updateProduct
+    updateProduct,
+    deleteProduct
 };
