@@ -45,9 +45,22 @@ function updateUser(id, updatedData) {
     return user;
 }
 
+function deleteUser(id) {
+    const index = users.findIndex(
+        user => user.id === Number(id)
+    );
+
+    if (index === -1) {
+        throw new Error("User not found");
+    }
+
+    return users.splice(index, 1)[0];
+}
+
 module.exports = {
     createUser,
     getUsers,
     getUserById,
-    updateUser
+    updateUser,
+    deleteUser
 };
