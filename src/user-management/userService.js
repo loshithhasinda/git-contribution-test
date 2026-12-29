@@ -1,0 +1,39 @@
+const users = [];
+
+function createUser(name, email) {
+    if (!name || !email) {
+        throw new Error("Name and email are required");
+    }
+
+    const existingUser = users.find(
+        user => user.email === email
+    );
+
+    if (existingUser) {
+        throw new Error("User already exists");
+    }
+
+    const user = {
+        id: users.length + 1,
+        name,
+        email,
+        createdAt: new Date()
+    };
+
+    users.push(user);
+    return user;
+}
+
+function getUsers() {
+    return users;
+}
+
+function getUserById(id) {
+    return users.find(user => user.id === Number(id));
+}
+
+module.exports = {
+    createUser,
+    getUsers,
+    getUserById
+};
